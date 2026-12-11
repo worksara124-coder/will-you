@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply font-sans font-light;
+    overflow-x: hidden;
+  }
+  /* Bloque le défilement pendant l'intro et quand une fenêtre est ouverte */
+  html.is-locked,
+  html.is-locked body {
+    overflow: hidden;
+  }
+  :focus-visible {
+    outline: 1px solid #9e6656;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: #e8c5c1;
+    color: #22201e;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 text-[0.72rem] font-normal uppercase tracking-[0.24em] transition-colors duration-500 ease-douce;
+  }
+  .btn-plein {
+    @apply btn bg-noir text-ivoire hover:bg-[#3a3632];
+  }
+  .btn-ligne {
+    @apply btn border border-noir/70 text-noir hover:bg-noir hover:text-ivoire;
+  }
+  .libelle {
+    @apply text-[0.68rem] font-normal uppercase tracking-luxe text-taupe-fonce;
+  }
+  .lien-nav {
+    @apply relative text-[0.72rem] font-normal uppercase tracking-[0.22em] text-noir;
+  }
+  .lien-nav::after {
+    content: '';
+    @apply absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-champagne transition-transform duration-500 ease-douce;
+  }
+  .lien-nav:hover::after,
+  .lien-nav:focus-visible::after {
+    @apply scale-x-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Flèche « Défiler pour découvrir » */
+@keyframes indice {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+.indice-fleche {
+  animation: indice 2.8s ease-in-out infinite;
+}
